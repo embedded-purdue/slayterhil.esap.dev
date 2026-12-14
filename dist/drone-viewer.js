@@ -1,6 +1,7 @@
 // Dependency-free viewer for the included, baked-coordinate GLB model.
+const portraits=[];
 const canvas=document.querySelector('#drone-model');
-if(canvas) init().catch(error=>{console.error('Drone preview:',error);document.querySelector('.model-status').textContent='Preview unavailable · download the 3D model below';});
+if(canvas) init().catch(error=>{console.error('Drone preview:',error);document.querySelector('.model-status').textContent='3D preview unavailable';});
 async function init(){
  const surface=document.createElement('canvas'), ink=canvas.getContext('2d');
  const gl=surface.getContext('webgl',{alpha:true,antialias:true});if(!gl)throw Error('WebGL unavailable');
@@ -9,9 +10,10 @@ async function init(){
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 position,normal;attribute vec2 uv;uniform vec3 eye,right,up,forward;uniform float aspect;varying vec3 n;varying vec2 texcoord;void main(){vec3 p=position-eye;float z=dot(p,forward);gl_Position=vec4(dot(p,right)*2.5/aspect,dot(p,up)*2.5,(30.1/29.9)*z-(6./29.9),z);n=normal;texcoord=uv;}`));
  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec4 color;uniform sampler2D image;uniform bool textured;varying vec3 n;varying vec2 texcoord;void main(){vec3 normal=normalize(n);float light=.42+.58*max(dot(normal,normalize(vec3(-.5,1.,1.))),0.);vec4 c=textured?texture2D(image,texcoord):color;gl_FragColor=vec4(c.rgb*(textured?.92:light),1.);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
  const uniforms=Object.fromEntries(['eye','right','up','forward','aspect','color','textured','image'].map(k=>[k,gl.getUniformLocation(program,k)]));const attrs=Object.fromEntries(['position','normal','uv'].map(k=>[k,gl.getAttribLocation(program,k)]));
- const textures=await Promise.all(g.images.map(async im=>{const v=g.bufferViews[im.bufferView],b=new Blob([raw.slice(binOffset+v.byteOffset,binOffset+v.byteOffset+v.byteLength)],{type:im.mimeType});const url=URL.createObjectURL(b);try{const img=new Image();img.src=url;await img.decode();const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}finally{URL.revokeObjectURL(url);}}));
+ const textures=await Promise.all(g.images.map(async (im,index)=>{const v=g.bufferViews[im.bufferView],b=new Blob([raw.slice(binOffset+v.byteOffset,binOffset+v.byteOffset+v.byteLength)],{type:im.mimeType});const url=URL.createObjectURL(b);try{const img=new Image();img.src=url;await img.decode();portraits[index]=img;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}finally{URL.revokeObjectURL(url);}}));
  const parts=g.meshes.flatMap(m=>m.primitives.map(p=>{const attributes={};for(const [name,index]of Object.entries(p.attributes)){const a=g.accessors[index],v=g.bufferViews[a.bufferView],size=a.type==='VEC2'?2:3,b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(raw,binOffset+v.byteOffset+(a.byteOffset||0),a.count*size),gl.STATIC_DRAW);attributes[name]={buffer:b,size};}return {attributes,count:g.accessors[p.attributes.POSITION].count,material:g.materials[p.material].pbrMetallicRoughness};}));
  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);let yaw=.5,pitch=.34,distance=7.8,drag=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,last=0;
+ drawTerrain();
  const status=document.querySelector('.model-status'),spin=document.querySelector('#model-spin');status.textContent='DRAG TO ROTATE / SCROLL TO ZOOM';canvas.style.opacity=1;document.querySelector('.hero-art img').style.display='none';
  const sync=()=>{spin.textContent=auto?'Pause rotation':'Rotate model';spin.setAttribute('aria-pressed',String(auto));};sync();spin.onclick=()=>{auto=!auto;sync();};document.querySelector('#model-reset').onclick=()=>{yaw=.5;pitch=.34;distance=7.8;};
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];auto=false;sync();};canvas.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-.65,Math.min(1.2,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
@@ -43,7 +45,7 @@ async function init(){
 
 // Draw distant ridgelines once per layout change.
 const terrain=document.querySelector('#terrain');
-new ResizeObserver(()=>{
+function drawTerrain(){
  const {width:w,height:h}=terrain.getBoundingClientRect();
  const scale=Math.min(devicePixelRatio,2);
  terrain.width=w*scale;
@@ -69,4 +71,29 @@ new ResizeObserver(()=>{
      ctx.fillStyle=colors[layer];
    }
  }
-}).observe(terrain);
+ // Reuse the two original JPEGs embedded in the model. A feathered
+ // mask preserves the ridgeline and the character texture underneath.
+ const size=Math.min(196,h*.235,w*.27);
+ const positions=w<=900?[[.15,.82],[.85,.82]]:[[.31,.855],[.91,.81]];
+ portraits.forEach((photo,index)=>{
+   const tile=document.createElement('canvas');
+   tile.width=tile.height=Math.ceil(size*scale);
+   const brush=tile.getContext('2d');
+   brush.scale(scale,scale);
+   brush.drawImage(photo,0,0,size,size);
+   brush.globalCompositeOperation='destination-in';
+   const mask=brush.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+   mask.addColorStop(0,'black');
+   mask.addColorStop(.55,'rgba(0,0,0,.92)');
+   mask.addColorStop(1,'transparent');
+   brush.fillStyle=mask;
+   brush.fillRect(0,0,size,size);
+   const [x,y]=positions[index];
+   ctx.save();
+   ctx.globalCompositeOperation='luminosity';
+   ctx.globalAlpha=.46;
+   ctx.drawImage(tile,w*x-size/2,h*y-size/2,size,size);
+   ctx.restore();
+ });
+}
+new ResizeObserver(drawTerrain).observe(terrain);
