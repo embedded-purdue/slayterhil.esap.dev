@@ -1,9 +1,7 @@
 :root{--bg:#efeada;--ink:#102f2d;--green:#103b36;--gold:#a3431f;--line:#c3c4b5}
-header{background:var(--bg);color:var(--ink);height:76px;border-color:var(--ink)}
-.logo>span,.logo small,header nav a:hover{color:var(--gold)}
-header nav,.hero-actions,.model-ui,.hero-bottom{font-family:Menlo,monospace}
-header>a:last-child{background:var(--ink);color:var(--bg);border:none}
-.project-hero{background:var(--bg);color:var(--ink);padding-top:clamp(50px,8vh,112px);min-height:max(680px,calc(100svh - 76px));display:flex;flex-direction:column}
+.github-link{position:absolute;top:20px;right:5%;z-index:2;background:var(--ink);color:var(--bg);padding:13px 20px;font:11px Menlo,monospace;text-transform:uppercase;letter-spacing:1px}
+.hero-actions,.model-ui,.hero-bottom{font-family:Menlo,monospace}
+.project-hero{background:var(--bg);color:var(--ink);padding-top:clamp(50px,8vh,112px);min-height:max(680px,100svh);display:flex;flex-direction:column}
 #terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .project-hero>.eyebrow{color:var(--gold);font-size:11px;margin:0}
 .hero-layout{flex:1;min-height:0;padding:0}
@@ -11,7 +9,7 @@ header>a:last-child{background:var(--ink);color:var(--bg);border:none}
 .hero-copy{font:clamp(17px,1.5vw,23px)/1.35 Georgia,serif;max-width:min(37vw,480px);color:var(--ink)}
 .hero-actions{display:flex;align-items:center;margin-top:28px;gap:22px}
 .showcase-button{background:var(--ink);color:var(--bg)}
-.showcase-button:hover,header>a:last-child:hover{background:#ae421c;color:white}
+.showcase-button:hover,.github-link:hover{background:#ae421c;color:white}
 .hero-art{width:min(61%,98svh);right:-5%;top:-5%;opacity:1}
 .hero-art:before{content:"";position:absolute;width:56%;aspect-ratio:1;left:22%;top:10%;border-radius:50%;background:repeating-linear-gradient(#ed682f 0 5px,#ef783e 5px 6px);mask-image:linear-gradient(black 65%,transparent 99%)}
 .hero-art img{position:absolute}
@@ -30,7 +28,7 @@ header>a:last-child{background:var(--ink);color:var(--bg);border:none}
  .hero-art{width:min(61%,92vh);right:-4%}
 }
 @media(max-width:900px){
- .project-hero{min-height:0;padding-top:38px}
+ .project-hero{min-height:0;padding-top:82px}
  .hero-layout>div:first-child{width:100%}
  .project-hero h1{font-size:13vw;margin:24px 0}
  .hero-copy{max-width:470px}
@@ -39,6 +37,5 @@ header>a:last-child{background:var(--ink);color:var(--bg);border:none}
  .hero-bottom{font-size:8px;letter-spacing:0}
  .hero-actions{font-size:9px;gap:14px;letter-spacing:0}
  .showcase-button{padding:15px}
- header{height:auto;min-height:76px;padding-block:14px}
- header nav{letter-spacing:0}
+ .github-link{padding:11px 15px}
 }
