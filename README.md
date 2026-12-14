@@ -10,6 +10,6 @@ Move with WASD, arrow keys, or touch direction buttons. Q/E changes yaw. Inject 
 
 The showcase introduces the HIL feedback loop and the four project subteams: Test Automation, Flight Simulation, HIL Node, and DUT. Tools are grounded in the linked project documentation; the DUT Zephyr platform comes from the project owner. The dashboard framework is left unspecified. The existing sandbox remains independent of the real hardware loop.
 
-Visual direction: Shield AI-inspired cinematic dark hero, original SVG airframe artwork, oversized typography, and contrasting system/team sections. Existing flight simulation controls and physics are preserved.
+Visual direction: a live ASCII rendering of the drone over character-based mountain ridges. The flight sandbox retains its original controls and physics.
 
 The hero includes an interactive WebGL portrait drone. Drag or use arrow keys to orbit, scroll or press +/- to zoom, and use the rotation/reset buttons. `dist/models/portrait-drone.glb` is a self-contained 3D model with the two root JPG portraits embedded on opposite sides of a raised head. Rebuild it with `python3 tools/build-drone.py` (NumPy required). The viewer has no external library dependencies; serve through HTTP using the command above.
