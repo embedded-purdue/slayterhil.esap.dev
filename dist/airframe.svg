@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" fill="none">
+<defs><linearGradient id="arm" x2=".3" y2="1"><stop stop-color="#a3aaa9"/><stop offset=".25" stop-color="#454e51"/><stop offset=".5" stop-color="#1b2225"/><stop offset="1" stop-color="#080c0e"/></linearGradient><linearGradient id="body" x1=".2" x2=".8" y2="1"><stop stop-color="#b1b7b5"/><stop offset=".25" stop-color="#596365"/><stop offset=".65" stop-color="#20292c"/><stop offset="1" stop-color="#080c0f"/></linearGradient><radialGradient id="light"><stop stop-color="#627277" stop-opacity=".35"/><stop offset="1" stop-color="#101517" stop-opacity="0"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<ellipse cx="540" cy="405" rx="440" ry="340" fill="url(#light)"/>
+<g stroke="#b3c5c6" stroke-opacity=".09"><path d="M0 600 1000 240M0 720 1000 360M100 760 1000 480M0 480 1000 120M0 360 1000 0M0 240 670 0M100 0 1000 640M0 100 920 760M300 0 1000 500M500 0 1000 350"/></g>
+<ellipse cx="548" cy="589" rx="290" ry="40" fill="#000" opacity=".6" filter="url(#shadow)"/>
+<g transform="translate(500 370) rotate(-17)">
+<path d="M-36-10-235-122-254-96-55 52M25-15 228-131 254-100 65 50M-40 16-250 135-222 166-5 72M35 34 251 128 230 164 5 77" fill="url(#arm)" stroke="#738085" stroke-width="2"/>
+<g fill="#151c20" stroke="#849194" stroke-width="2"><ellipse cx="-242" cy="-114" rx="24" ry="17"/><ellipse cx="242" cy="-120" rx="24" ry="17"/><ellipse cx="-240" cy="147" rx="26" ry="18"/><ellipse cx="242" cy="146" rx="26" ry="18"/></g>
+<g fill="#2e393d" stroke="#68777c" stroke-width="1"><path d="m-242-122-148-20-8 10 154 17 158 18 8-10zM242-128 94-148l-8 10 154 17 158 18 8-10zM-240 139l-148-20-8 10 154 17 158 18 8-10zM242 138 94 118l-8 10 154 17 158 18 8-10z"/></g>
+<g stroke="#849194" stroke-opacity=".13"><ellipse cx="-242" cy="-114" rx="170" ry="36"/><ellipse cx="242" cy="-120" rx="170" ry="36"/><ellipse cx="-240" cy="147" rx="170" ry="36"/><ellipse cx="242" cy="146" rx="170" ry="36"/></g>
+<path d="M-61-88 14-114 75-55 70 74 5 119-66 70z" fill="url(#body)" stroke="#7b8789" stroke-width="1.5"/><path d="m-61-88 62 34 74-1M1-54 5 119M-66 70 1 83 70 74" stroke="#a5b2b4" stroke-opacity=".3"/>
+<path d="m-45-76 48-15 42 37-44 15z" fill="#171e21" stroke="#657175"/>
+<g stroke="#8d999a" stroke-opacity=".5"><path d="m-26-73 38 24m-28-27 38 24m-28-27 38 24m-28-27 38 24"/></g>
+<path d="m-47 20 28 16v42l-28-15z" fill="#0c1215"/><circle cx="-32" cy="49" r="8" fill="#34484d"/><circle cx="-32" cy="49" r="4" fill="#90c4c4"/>
+<path d="M-48 64-72 154-29 171M52 78 74 157 112 166" stroke="#536166" stroke-width="7"/>
+<path d="M-91 157-9 184M51 154 133 181" stroke="#283539" stroke-width="8"/>
+<path d="m19 8 25 12v21L19 29z" fill="#c8c3a5"/><path d="m24 17 15 7" stroke="#313b3d" stroke-width="3"/>
+<circle cx="-242" cy="-114" r="4" fill="#d2ddcf"/><circle cx="242" cy="146" r="4" fill="#d6b478"/>
+</g>
+<g stroke="#bac6c4" stroke-opacity=".45"><path d="M110 110h24m-12-12v24M850 620h24m-12-12v24M725 210h85v-40M230 526H125v40"/></g>
+<g fill="#98a7a8" font-family="monospace" font-size="10" letter-spacing="2"><text x="755" y="157">FC / 01</text><text x="76" y="588">HARDWARE IN THE LOOP</text></g></svg>
